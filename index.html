@@ -112,6 +112,11 @@ html:has(.hfull),body:has(.hfull){overflow:hidden;height:100%}
 #app:has(.hfull) .hstage2{position:absolute;inset:0;height:auto;max-height:none;min-height:0}
 #app:has(.hfull) footer{padding-block:20px 24px;flex:none}
 }
+
+.hfoot{flex:none;height:114px;border-top:1px solid var(--line)}
+@media (min-width:1500px){.hfoot{height:87px}}
+@media (max-width:999px){.hfoot{height:105px}}
+@media (max-width:600px){.hfoot{height:152px}}
 .portrait{position:relative}
 .pph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
 .pph-img.on{opacity:1}
@@ -1160,7 +1165,7 @@ function render(){
     else if(S.page==='originals'){body=rOriginals();ttl='Originals \u00b7 '+ttl}
     else if(S.page==='originals'||S.page==='contact'){body=rInfoPage(S.page);ttl=S.manifest.site.pages[S.page].title+' \u00b7 '+ttl}
     else{body=rIndex();ttl='Research · '+ttl;onResearch=true}
-    html+='<main>'+body+'</main>'+(onResearch?rFooter():'');
+    html+='<main>'+body+'</main>'+(onResearch?rFooter():S.page==='home'?'<div class="hfoot" aria-hidden="true"></div>':'');
     document.title=ttl;
   }else{
     var p=S.project;
